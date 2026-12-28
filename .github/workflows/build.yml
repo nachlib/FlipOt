@@ -18,7 +18,7 @@ jobs:
   # ════════════════════════════════════════════
   build:
     name: Build x64 (EXE + MSIX)
-    runs-on: windows-latest
+    runs-on: windows-2022
 
     steps:
       - name: Checkout
@@ -97,7 +97,7 @@ jobs:
   # ════════════════════════════════════════════
   build-x86:
     name: Build x86 (EXE + MSIX)
-    runs-on: windows-latest
+    runs-on: windows-2022
 
     steps:
       - name: Checkout
