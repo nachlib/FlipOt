@@ -247,13 +247,6 @@ jobs:
         with:
           generate_release_notes: true
           body: |
-            ## What's New in v1.1
-
-            - **MSIX packages** for Microsoft Store and sideloading
-            - Desktop Bridge packaging with `runFullTrust` capability
-            - Store-ready assets, screenshots, and metadata
-            - Optional Windows startup integration
-
             ## Downloads
 
             | Format | x64 | x86 |

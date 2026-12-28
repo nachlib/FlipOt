@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.15)
-project(flipot VERSION 1.2.1 LANGUAGES C RC)
+project(flipot VERSION 1.2.2 LANGUAGES C RC)
 
 # ── Build settings ──
 set(CMAKE_C_STANDARD 11)
