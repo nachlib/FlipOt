@@ -67,17 +67,19 @@ jobs:
           }
 
           # Download x64 MSIX
-          $msixAsset = $release.assets | Where-Object { $_.name -eq "langover-x64.msix" }
-          if (!$msixAsset) { throw "langover-x64.msix not found in release $tag" }
+          $msixAsset = $release.assets | Where-Object { $_.name -eq "flipot-x64.msix" }
+          if (!$msixAsset) { $msixAsset = $release.assets | Where-Object { $_.name -eq "langover-x64.msix" } }
+          if (!$msixAsset) { throw "No x64 MSIX found in release $tag" }
 
           Write-Host "Downloading: $($msixAsset.name) ($($msixAsset.size) bytes)"
-          gh api $msixAsset.url -H "Accept: application/octet-stream" > "store-upload/langover-x64.msix"
+          gh api $msixAsset.url -H "Accept: application/octet-stream" > "store-upload/flipot-x64.msix"
 
           # Also download x86 MSIX
-          $msixAssetX86 = $release.assets | Where-Object { $_.name -eq "langover-x86.msix" }
+          $msixAssetX86 = $release.assets | Where-Object { $_.name -eq "flipot-x86.msix" }
+          if (!$msixAssetX86) { $msixAssetX86 = $release.assets | Where-Object { $_.name -eq "langover-x86.msix" } }
           if ($msixAssetX86) {
             Write-Host "Downloading: $($msixAssetX86.name) ($($msixAssetX86.size) bytes)"
-            gh api $msixAssetX86.url -H "Accept: application/octet-stream" > "store-upload/langover-x86.msix"
+            gh api $msixAssetX86.url -H "Accept: application/octet-stream" > "store-upload/flipot-x86.msix"
           }
 
           Get-ChildItem "store-upload" | Format-Table Name, Length

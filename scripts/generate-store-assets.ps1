@@ -1,6 +1,6 @@
 <#
 .SYNOPSIS
-    Generates all MSIX store assets and screenshots for LangOver.
+    Generates all MSIX store assets and screenshots for FlipOt.
     Run from the repo root: powershell -ExecutionPolicy Bypass -File scripts\generate-store-assets.ps1
 #>
 
@@ -141,7 +141,7 @@ $arrowFont  = Get-Font "Segoe UI" 72 "Bold"
 $sf = New-Object System.Drawing.StringFormat
 $sf.Alignment = "Center"
 
-$g.DrawString("LangOver", $titleFont, $whiteBrush, (New-Object System.Drawing.RectangleF 0, 60, $SW, 80), $sf)
+$g.DrawString("FlipOt", $titleFont, $whiteBrush, (New-Object System.Drawing.RectangleF 0, 60, $SW, 80), $sf)
 $g.DrawString("Typed in the wrong language? One click to fix it.", $subFont, $mutedBrush, (New-Object System.Drawing.RectangleF 0, 145, $SW, 50), $sf)
 
 $cardW = 680; $cardH = 500; $leftX = 130; $cardY = 260
@@ -292,7 +292,7 @@ $featIconFont = Get-Font "Segoe UI" 40
 $sf = New-Object System.Drawing.StringFormat
 $sf.Alignment = "Center"
 
-$g.DrawString("LangOver Features", $titleFont, $whiteBrush, (New-Object System.Drawing.RectangleF 0, 60, $SW, 80), $sf)
+$g.DrawString("FlipOt Features", $titleFont, $whiteBrush, (New-Object System.Drawing.RectangleF 0, 60, $SW, 80), $sf)
 
 $features = @(
     @{ Icon=[string][char]0x26A1; Title="Instant Conversion";  Desc="Converts text in under 200ms.`nNo delay, no lag." },
@@ -366,7 +366,7 @@ $heTitle = [string]([char]0x05D4 + [char]0x05E7 + [char]0x05DC + [char]0x05D3 + 
 
 $g.DrawString($heTitle, $titleFont, $whiteBrush, (New-Object System.Drawing.RectangleF 0, 120, $SW, 100), $sfRtl)
 
-$heSub = "LangOver " + [string]([char]0x05DE + [char]0x05EA + [char]0x05E7 + [char]0x05DF + " " +
+$heSub = "FlipOt " + [string]([char]0x05DE + [char]0x05EA + [char]0x05E7 + [char]0x05DF + " " +
          [char]0x05D0 + [char]0x05EA + " " +
          [char]0x05D6 + [char]0x05D4 + " " +
          [char]0x05D1 + [char]0x05DC + [char]0x05D7 + [char]0x05D9 + [char]0x05E6 + [char]0x05D4)

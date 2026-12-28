@@ -1,2 +1,2 @@
-/* Resource IDs for LangOver */
-#define IDI_LANGOVER 101
+/* Resource IDs for FlipOt */
+#define IDI_FLIPOT 101

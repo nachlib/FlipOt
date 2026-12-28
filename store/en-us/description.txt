@@ -1,8 +1,8 @@
-LangOver - Hebrew / English Keyboard Layout Converter
+FlipOt - Hebrew / English Keyboard Layout Converter
 
 Typed in the wrong language? We've all been there. You start typing and realize the entire sentence came out as gibberish because your keyboard was set to the wrong language.
 
-LangOver fixes this instantly: select the text, middle-click your mouse wheel, and the text is converted to the correct language - Hebrew to English or English to Hebrew.
+FlipOt fixes this instantly: select the text, middle-click your mouse wheel, and the text is converted to the correct language - Hebrew to English or English to Hebrew.
 
 HOW IT WORKS
 1. Select the wrongly-typed text
@@ -19,7 +19,7 @@ KEY FEATURES
 - Open source - MIT license, fully auditable code on GitHub
 
 PRIVACY
-LangOver does not collect, store, or transmit any data. All processing happens locally in memory. No internet connection required or used. See our full privacy policy for details.
+FlipOt does not collect, store, or transmit any data. All processing happens locally in memory. No internet connection required or used. See our full privacy policy for details.
 
 VERIFIED AND SIGNED
 Every release is cryptographically signed with Sigstore, verified by GitHub Actions, and scanned by VirusTotal (0 detections out of 95+ engines).

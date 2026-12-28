@@ -8,19 +8,19 @@
 # License: MIT
 
 # ── x64 artifact ──
-# GitHub Actions artifact name: langover-x64
-# Contains: langover.exe (PE executable)
+# GitHub Actions artifact name: flipot-x64
+# Contains: flipot.exe (PE executable)
 - artifact-configuration:
-    name: "langover-x64"
+    name: "flipot-x64"
     elements:
       - pe-file:
-          include: "langover.exe"
+          include: "flipot.exe"
 
 # ── x86 artifact ──
-# GitHub Actions artifact name: langover-x86
-# Contains: langover.exe (PE executable)
+# GitHub Actions artifact name: flipot-x86
+# Contains: flipot.exe (PE executable)
 - artifact-configuration:
-    name: "langover-x86"
+    name: "flipot-x86"
     elements:
       - pe-file:
-          include: "langover.exe"
+          include: "flipot.exe"

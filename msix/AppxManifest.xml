@@ -12,7 +12,7 @@
             ProcessorArchitecture="ARCH_PLACEHOLDER" />
 
   <Properties>
-    <DisplayName>LangOver</DisplayName>
+    <DisplayName>FlipOt</DisplayName>
     <PublisherDisplayName>NACH.LIB</PublisherDisplayName>
     <Logo>Assets\StoreLogo.png</Logo>
     <Description>Hebrew / English keyboard layout text converter. Select text, middle-click, done.</Description>
@@ -31,10 +31,10 @@
 
   <Applications>
     <Application Id="LangOver"
-                 Executable="langover.exe"
+                 Executable="flipot.exe"
                  EntryPoint="Windows.FullTrustApplication">
       <uap:VisualElements
-          DisplayName="LangOver"
+          DisplayName="FlipOt"
           Description="Hebrew / English keyboard layout text converter"
           BackgroundColor="transparent"
           Square150x150Logo="Assets\Square150x150Logo.png"
@@ -42,7 +42,7 @@
         <uap:DefaultTile Wide310x150Logo="Assets\Wide310x150Logo.png"
                          Square71x71Logo="Assets\Square71x71Logo.png"
                          Square310x310Logo="Assets\LargeTitle.png"
-                         ShortName="LangOver">
+                         ShortName="FlipOt">
           <uap:ShowNameOnTiles>
             <uap:ShowOn Tile="square150x150Logo"/>
             <uap:ShowOn Tile="wide310x150Logo"/>
@@ -53,11 +53,11 @@
       <!-- Optional: Auto-start with Windows (disabled by default, user can enable) -->
       <Extensions>
         <desktop:Extension Category="windows.startupTask"
-                           Executable="langover.exe"
+                           Executable="flipot.exe"
                            EntryPoint="Windows.FullTrustApplication">
           <desktop:StartupTask TaskId="LangOverStartup"
                                Enabled="false"
-                               DisplayName="LangOver - Hebrew/English converter" />
+                               DisplayName="FlipOt - Hebrew/English converter" />
         </desktop:Extension>
       </Extensions>
     </Application>

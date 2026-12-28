@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.15)
-project(langover VERSION 1.2.1 LANGUAGES C RC)
+project(flipot VERSION 1.2.1 LANGUAGES C RC)
 
 # ── Build settings ──
 set(CMAKE_C_STANDARD 11)
@@ -14,17 +14,17 @@ endif()
 
 # ── Source files ──
 set(SOURCES
-    src/langover.c
-    src/langover.rc
+    src/flipot.c
+    src/flipot.rc
 )
 
 # ── Build as Windows GUI application (no console window) ──
-add_executable(langover WIN32 ${SOURCES})
+add_executable(flipot WIN32 ${SOURCES})
 
-target_include_directories(langover PRIVATE src)
+target_include_directories(flipot PRIVATE src)
 
 # ── Link Windows libraries ──
-target_link_libraries(langover PRIVATE
+target_link_libraries(flipot PRIVATE
     user32
     shell32
     gdi32
@@ -32,12 +32,12 @@ target_link_libraries(langover PRIVATE
 
 # ── Compiler warnings ──
 if(MSVC)
-    target_compile_options(langover PRIVATE /W4 /WX /utf-8)
+    target_compile_options(flipot PRIVATE /W4 /WX /utf-8)
     # Disable specific warnings that are noise for this project
-    target_compile_options(langover PRIVATE /wd4100) # unreferenced formal parameter
+    target_compile_options(flipot PRIVATE /wd4100) # unreferenced formal parameter
 elseif(MINGW OR CMAKE_C_COMPILER_ID STREQUAL "GNU")
-    target_compile_options(langover PRIVATE -Wall -Wextra -Werror -municode)
+    target_compile_options(flipot PRIVATE -Wall -Wextra -Werror -municode)
 endif()
 
 # ── Install ──
-install(TARGETS langover RUNTIME DESTINATION .)
+install(TARGETS flipot RUNTIME DESTINATION .)

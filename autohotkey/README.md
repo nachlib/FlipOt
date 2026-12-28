@@ -1,4 +1,4 @@
-# LangOver - המרת הקלדה שגויה עברית ↔ אנגלית
+# FlipOt - המרת הקלדה שגויה עברית ↔ אנגלית
 
 תוכנית פשוטה שממירה טקסט שהוקלד בשפה הלא נכונה.
 
@@ -16,12 +16,12 @@ winget install AutoHotkey.AutoHotkey
 או הורידו מ: https://www.autohotkey.com/
 
 ### שלב 2 - הפעלה
-לחצו דאבל-קליק על הקובץ `langover.ahk`
+לחצו דאבל-קליק על הקובץ `flipot.ahk`
 
 ### שלב 3 (אופציונלי) - הפעלה אוטומטית עם Windows
 1. לחצו `Win+R`
 2. הקלידו `shell:startup` ולחצו Enter
-3. צרו קיצור דרך (Shortcut) לקובץ `langover.ahk` בתיקייה שנפתחה
+3. צרו קיצור דרך (Shortcut) לקובץ `flipot.ahk` בתיקייה שנפתחה
 
 ---
 

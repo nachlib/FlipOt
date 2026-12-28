@@ -2,7 +2,7 @@
 #SingleInstance Force
 
 ; ═══════════════════════════════════════════════════════
-;  LangOver - המרת הקלדה שגויה בין עברית לאנגלית
+;  Flip אות - המרת הקלדה שגויה בין עברית לאנגלית
 ;
 ;  קיצור מקשים: ScrollLock
 ;  שימוש: סמן טקסט → לחץ ScrollLock → הטקסט יומר
@@ -10,7 +10,7 @@
 ;  דוגמה: "asdf" → "שדגכ"   |   "שדגכ" → "asdf"
 ; ═══════════════════════════════════════════════════════
 
-A_IconTip := "LangOver - ScrollLock להמרת שפה"
+A_IconTip := "Flip אות - ScrollLock להמרת שפה"
 
 ; ── תפריט מגש המערכת ──
 tray := A_TrayMenu
@@ -20,11 +20,11 @@ tray.Add()
 tray.Add("יציאה", (*) => ExitApp())
 
 ShowAbout(*) {
-    msg := "LangOver - המרת הקלדה שגויה`n`n"
+    msg := "Flip אות - המרת הקלדה שגויה`n`n"
         . "סמן טקסט ולחץ ScrollLock`n"
         . "עברית ↔ אנגלית`n`n"
         . "דוגמה: asdf → שדגכ"
-    MsgBox(msg, "LangOver", "Iconi")
+    MsgBox(msg, "Flip אות", "Iconi")
 }
 
 ; ═══ מיפוי תווים ═══
@@ -98,5 +98,5 @@ ScrollLock:: {
 }
 
 ; הודעה בהפעלה
-ToolTip("✓ LangOver פועל - ScrollLock להמרה")
+ToolTip("✓ Flip אות פועל - ScrollLock להמרה")
 SetTimer(() => ToolTip(), -3000)

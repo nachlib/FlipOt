@@ -1,4 +1,4 @@
-# LangOver
+# FlipOt / Flip אות
 
 **Convert text typed in the wrong keyboard layout — Hebrew ↔ English.**
 
@@ -13,15 +13,17 @@ A tiny, portable Windows app (single `.exe`, no dependencies) that converts sele
 | Format | x64 | x86 |
 |--------|-----|-----|
 | **Microsoft Store** | [![Get it from Microsoft](https://img.shields.io/badge/Microsoft%20Store-Install-blue?logo=microsoft)](https://apps.microsoft.com/detail/9NBLGHHP9JLQ) | |
-| **Standalone EXE** (no install) | [`langover-x64.exe`](../../releases/latest) | [`langover-x86.exe`](../../releases/latest) |
-| **MSIX** (Store / sideload) | [`langover-x64.msix`](../../releases/latest) | [`langover-x86.msix`](../../releases/latest) |
+| **Standalone EXE** (no install) | [`flipot-x64.exe`](../../releases/latest) | [`flipot-x86.exe`](../../releases/latest) |
+| **MSIX** (Store / sideload) | [`flipot-x64.msix`](../../releases/latest) | [`flipot-x86.msix`](../../releases/latest) |
+
+Earlier releases use the `langover` filename prefix.
 
 > All release binaries are signed with [Sigstore](https://www.sigstore.dev/) and include [GitHub artifact attestations](https://docs.github.com/en/actions/security-for-github-actions/using-artifact-attestations).
 > SignPath.io code signing is pending approval.
 
 ## Usage
 
-1. **Run** `langover.exe` — it sits quietly in your system tray
+1. **Run** `flipot.exe` — it sits quietly in your system tray
 2. **Select** the text that was typed in the wrong layout
 3. **Middle-click** (press the mouse wheel) — the text is converted instantly
 
@@ -29,7 +31,7 @@ That's it. No installation, no setup, no admin rights needed.
 
 ### How the middle-click works
 
-LangOver is careful **not to interfere** with normal middle-click behavior:
+FlipOt is careful **not to interfere** with normal middle-click behavior:
 
 | Scenario | What happens |
 |----------|-------------|
@@ -41,7 +43,7 @@ LangOver is careful **not to interfere** with normal middle-click behavior:
 ### Auto-start with Windows (optional)
 
 1. Press `Win+R`, type `shell:startup`, press Enter
-2. Create a shortcut to `langover.exe` in the folder that opens
+2. Create a shortcut to `flipot.exe` in the folder that opens
 
 ### Exit
 
@@ -62,7 +64,7 @@ cmake -B build -G "Visual Studio 17 2022" -A x64
 cmake --build build --config Release
 ```
 
-The output is `build/Release/langover.exe` — a single, self-contained executable with no runtime dependencies.
+The output is `build/Release/flipot.exe` — a single, self-contained executable with no runtime dependencies.
 
 ---
 
@@ -70,10 +72,10 @@ The output is `build/Release/langover.exe` — a single, self-contained executab
 
 ```
 ├── src/
-│   ├── langover.c              # Main source (Win32 C)
-│   ├── langover.rc             # Resources (icon, version info)
-│   ├── langover.exe.manifest   # App manifest (DPI, UAC, compat)
-│   ├── langover.ico            # Application icon
+│   ├── flipot.c              # Main source (Win32 C)
+│   ├── flipot.rc             # Resources (icon, version info)
+│   ├── flipot.exe.manifest   # App manifest (DPI, UAC, compat)
+│   ├── flipot.ico            # Application icon
 │   └── resource.h              # Resource IDs
 ├── msix/
 │   ├── AppxManifest.xml        # MSIX package manifest (Desktop Bridge)
@@ -84,7 +86,7 @@ The output is `build/Release/langover.exe` — a single, self-contained executab
 │   ├── he/                     # Hebrew store listing text
 │   └── listing.json            # Store submission metadata
 ├── autohotkey/                 # Alternative lightweight AHK version
-│   ├── langover.ahk
+│   ├── flipot.ahk
 │   └── README.md
 ├── scripts/
 │   └── generate-store-assets.ps1  # Regenerate logos & screenshots
@@ -119,17 +121,17 @@ Every release binary can be independently verified:
 ```bash
 # Install cosign: https://docs.sigstore.dev/cosign/system_config/installation/
 cosign verify-blob \
-  --signature langover-x64.exe.sig \
-  --certificate langover-x64.exe.pem \
+  --signature flipot-x64.exe.sig \
+  --certificate flipot-x64.exe.pem \
   --certificate-oidc-issuer https://token.actions.githubusercontent.com \
   --certificate-identity-regexp "github.com/nachlib/LangOver" \
-  langover-x64.exe
+  flipot-x64.exe
 ```
 
 ### GitHub CLI attestation
 
 ```bash
-gh attestation verify langover-x64.exe -o nachlib
+gh attestation verify flipot-x64.exe -o nachlib
 ```
 
 ### SHA256 checksums

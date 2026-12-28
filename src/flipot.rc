@@ -1,12 +1,12 @@
-/* LangOver resource file */
+/* FlipOt resource file */
 #include "resource.h"
 #include <winver.h>
 
 /* ── Icon ── */
-IDI_LANGOVER ICON "langover.ico"
+IDI_FLIPOT ICON "flipot.ico"
 
 /* ── Manifest (DPI-aware, common controls v6, UTF-8) ── */
-CREATEPROCESS_MANIFEST_RESOURCE_ID RT_MANIFEST "langover.exe.manifest"
+CREATEPROCESS_MANIFEST_RESOURCE_ID RT_MANIFEST "flipot.exe.manifest"
 
 /* ── Version info ── */
 VS_VERSION_INFO VERSIONINFO
@@ -22,13 +22,13 @@ BEGIN
     BEGIN
         BLOCK "040904B0"
         BEGIN
-            VALUE "CompanyName",      "LangOver"
+            VALUE "CompanyName",      "FlipOt"
             VALUE "FileDescription",  "Hebrew-English keyboard layout text converter"
             VALUE "FileVersion",      "1.2.1.0"
-            VALUE "InternalName",     "langover"
+            VALUE "InternalName",     "flipot"
             VALUE "LegalCopyright",   "MIT License"
-            VALUE "OriginalFilename", "langover.exe"
-            VALUE "ProductName",      "LangOver"
+            VALUE "OriginalFilename", "flipot.exe"
+            VALUE "ProductName",      "FlipOt"
             VALUE "ProductVersion",   "1.2.1.0"
         END
     END

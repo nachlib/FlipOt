@@ -32,16 +32,16 @@ jobs:
 
       - name: Verify EXE exists
         run: |
-          if (!(Test-Path "build/Release/langover.exe")) {
-            throw "langover.exe not found"
+          if (!(Test-Path "build/Release/flipot.exe")) {
+            throw "flipot.exe not found"
           }
-          Get-Item "build/Release/langover.exe" | Select-Object Name, Length
+          Get-Item "build/Release/flipot.exe" | Select-Object Name, Length
 
       - name: Compute SHA256 (EXE)
         run: |
-          $hash = (Get-FileHash "build/Release/langover.exe" -Algorithm SHA256).Hash
+          $hash = (Get-FileHash "build/Release/flipot.exe" -Algorithm SHA256).Hash
           Write-Host "SHA256: $hash"
-          $hash | Out-File -FilePath "build/Release/langover-x64.sha256" -NoNewline
+          $hash | Out-File -FilePath "build/Release/flipot-x64.sha256" -NoNewline
 
       # ── MSIX Packaging ──
       - name: Create MSIX package layout
@@ -50,7 +50,7 @@ jobs:
           New-Item -ItemType Directory -Path "msix-stage/Assets" -Force | Out-Null
 
           # Copy EXE
-          Copy-Item "build/Release/langover.exe" "msix-stage/langover.exe"
+          Copy-Item "build/Release/flipot.exe" "msix-stage/flipot.exe"
 
           # Copy MSIX assets
           Copy-Item "msix/Assets/*" "msix-stage/Assets/" -Recurse
@@ -69,27 +69,27 @@ jobs:
           }
           Write-Host "Using: $($sdkPath.FullName)"
 
-          & $sdkPath.FullName pack /d "msix-stage" /p "build/Release/langover-x64.msix" /o
+          & $sdkPath.FullName pack /d "msix-stage" /p "build/Release/flipot-x64.msix" /o
           if ($LASTEXITCODE -ne 0) { throw "MakeAppx pack failed" }
 
           # Verify
-          Get-Item "build/Release/langover-x64.msix" | Select-Object Name, Length
+          Get-Item "build/Release/flipot-x64.msix" | Select-Object Name, Length
 
       - name: Compute SHA256 (MSIX)
         run: |
-          $hash = (Get-FileHash "build/Release/langover-x64.msix" -Algorithm SHA256).Hash
+          $hash = (Get-FileHash "build/Release/flipot-x64.msix" -Algorithm SHA256).Hash
           Write-Host "SHA256: $hash"
-          $hash | Out-File -FilePath "build/Release/langover-x64-msix.sha256" -NoNewline
+          $hash | Out-File -FilePath "build/Release/flipot-x64-msix.sha256" -NoNewline
 
       - name: Upload artifact
         uses: actions/upload-artifact@v4
         with:
-          name: langover-x64
+          name: flipot-x64
           path: |
-            build/Release/langover.exe
-            build/Release/langover-x64.sha256
-            build/Release/langover-x64.msix
-            build/Release/langover-x64-msix.sha256
+            build/Release/flipot.exe
+            build/Release/flipot-x64.sha256
+            build/Release/flipot-x64.msix
+            build/Release/flipot-x64-msix.sha256
           if-no-files-found: error
 
   # ════════════════════════════════════════════
@@ -111,9 +111,9 @@ jobs:
 
       - name: Compute SHA256 (EXE)
         run: |
-          $hash = (Get-FileHash "build/Release/langover.exe" -Algorithm SHA256).Hash
+          $hash = (Get-FileHash "build/Release/flipot.exe" -Algorithm SHA256).Hash
           Write-Host "SHA256: $hash"
-          $hash | Out-File -FilePath "build/Release/langover-x86.sha256" -NoNewline
+          $hash | Out-File -FilePath "build/Release/flipot-x86.sha256" -NoNewline
 
       # ── MSIX Packaging ──
       - name: Create MSIX package layout
@@ -121,7 +121,7 @@ jobs:
           New-Item -ItemType Directory -Path "msix-stage" -Force | Out-Null
           New-Item -ItemType Directory -Path "msix-stage/Assets" -Force | Out-Null
 
-          Copy-Item "build/Release/langover.exe" "msix-stage/langover.exe"
+          Copy-Item "build/Release/flipot.exe" "msix-stage/flipot.exe"
           Copy-Item "msix/Assets/*" "msix-stage/Assets/" -Recurse
 
           $manifest = Get-Content "msix/AppxManifest.xml" -Raw
@@ -134,25 +134,25 @@ jobs:
           if (!$sdkPath) { throw "MakeAppx.exe not found" }
           Write-Host "Using: $($sdkPath.FullName)"
 
-          & $sdkPath.FullName pack /d "msix-stage" /p "build/Release/langover-x86.msix" /o
+          & $sdkPath.FullName pack /d "msix-stage" /p "build/Release/flipot-x86.msix" /o
           if ($LASTEXITCODE -ne 0) { throw "MakeAppx pack failed" }
-          Get-Item "build/Release/langover-x86.msix" | Select-Object Name, Length
+          Get-Item "build/Release/flipot-x86.msix" | Select-Object Name, Length
 
       - name: Compute SHA256 (MSIX)
         run: |
-          $hash = (Get-FileHash "build/Release/langover-x86.msix" -Algorithm SHA256).Hash
+          $hash = (Get-FileHash "build/Release/flipot-x86.msix" -Algorithm SHA256).Hash
           Write-Host "SHA256: $hash"
-          $hash | Out-File -FilePath "build/Release/langover-x86-msix.sha256" -NoNewline
+          $hash | Out-File -FilePath "build/Release/flipot-x86-msix.sha256" -NoNewline
 
       - name: Upload artifact
         uses: actions/upload-artifact@v4
         with:
-          name: langover-x86
+          name: flipot-x86
           path: |
-            build/Release/langover.exe
-            build/Release/langover-x86.sha256
-            build/Release/langover-x86.msix
-            build/Release/langover-x86-msix.sha256
+            build/Release/flipot.exe
+            build/Release/flipot-x86.sha256
+            build/Release/flipot-x86.msix
+            build/Release/flipot-x86-msix.sha256
           if-no-files-found: error
 
   # ════════════════════════════════════════════
@@ -171,27 +171,27 @@ jobs:
       - name: Download x64 artifact
         uses: actions/download-artifact@v4
         with:
-          name: langover-x64
+          name: flipot-x64
           path: x64
 
       - name: Download x86 artifact
         uses: actions/download-artifact@v4
         with:
-          name: langover-x86
+          name: flipot-x86
           path: x86
 
       - name: Rename artifacts
         run: |
           # EXEs
-          mv x64/langover.exe langover-x64.exe
-          mv x64/langover-x64.sha256 langover-x64.sha256
-          mv x86/langover.exe langover-x86.exe
-          mv x86/langover-x86.sha256 langover-x86.sha256
+          mv x64/flipot.exe flipot-x64.exe
+          mv x64/flipot-x64.sha256 flipot-x64.sha256
+          mv x86/flipot.exe flipot-x86.exe
+          mv x86/flipot-x86.sha256 flipot-x86.sha256
           # MSIXs
-          mv x64/langover-x64.msix langover-x64.msix
-          mv x64/langover-x64-msix.sha256 langover-x64-msix.sha256
-          mv x86/langover-x86.msix langover-x86.msix
-          mv x86/langover-x86-msix.sha256 langover-x86-msix.sha256
+          mv x64/flipot-x64.msix flipot-x64.msix
+          mv x64/flipot-x64-msix.sha256 flipot-x64-msix.sha256
+          mv x86/flipot-x86.msix flipot-x86.msix
+          mv x86/flipot-x86-msix.sha256 flipot-x86-msix.sha256
 
       # ── Sigstore: keyless signing with cosign ──
       - name: Install cosign
@@ -199,7 +199,7 @@ jobs:
 
       - name: Sign all artifacts with Sigstore
         run: |
-          for file in langover-x64.exe langover-x86.exe langover-x64.msix langover-x86.msix; do
+          for file in flipot-x64.exe flipot-x86.exe flipot-x64.msix flipot-x86.msix; do
             echo "Signing: $file"
             cosign sign-blob \
               --yes \
@@ -210,7 +210,7 @@ jobs:
 
       - name: Verify Sigstore signatures
         run: |
-          for file in langover-x64.exe langover-x86.exe langover-x64.msix langover-x86.msix; do
+          for file in flipot-x64.exe flipot-x86.exe flipot-x64.msix flipot-x86.msix; do
             echo "Verifying: $file"
             cosign verify-blob \
               --signature "${file}.sig" \
@@ -224,22 +224,22 @@ jobs:
       - name: Attest x64 EXE
         uses: actions/attest-build-provenance@v2
         with:
-          subject-path: langover-x64.exe
+          subject-path: flipot-x64.exe
 
       - name: Attest x86 EXE
         uses: actions/attest-build-provenance@v2
         with:
-          subject-path: langover-x86.exe
+          subject-path: flipot-x86.exe
 
       - name: Attest x64 MSIX
         uses: actions/attest-build-provenance@v2
         with:
-          subject-path: langover-x64.msix
+          subject-path: flipot-x64.msix
 
       - name: Attest x86 MSIX
         uses: actions/attest-build-provenance@v2
         with:
-          subject-path: langover-x86.msix
+          subject-path: flipot-x86.msix
 
       # ── Create Release ──
       - name: Create GitHub Release
@@ -258,42 +258,42 @@ jobs:
 
             | Format | x64 | x86 |
             |--------|-----|-----|
-            | **Standalone EXE** (no install) | `langover-x64.exe` | `langover-x86.exe` |
-            | **MSIX** (Store / sideload) | `langover-x64.msix` | `langover-x86.msix` |
+            | **Standalone EXE** (no install) | `flipot-x64.exe` | `flipot-x86.exe` |
+            | **MSIX** (Store / sideload) | `flipot-x64.msix` | `flipot-x86.msix` |
 
             ## Verification
 
             ### Sigstore (cosign)
             ```bash
             cosign verify-blob \
-              --signature langover-x64.exe.sig \
-              --certificate langover-x64.exe.pem \
+              --signature flipot-x64.exe.sig \
+              --certificate flipot-x64.exe.pem \
               --certificate-oidc-issuer https://token.actions.githubusercontent.com \
               --certificate-identity-regexp "github.com/nachlib/LangOver" \
-              langover-x64.exe
+              flipot-x64.exe
             ```
 
             ### GitHub Attestation
             ```bash
-            gh attestation verify langover-x64.exe -o nachlib
+            gh attestation verify flipot-x64.exe -o nachlib
             ```
           files: |
-            langover-x64.exe
-            langover-x64.exe.sig
-            langover-x64.exe.pem
-            langover-x64.sha256
-            langover-x86.exe
-            langover-x86.exe.sig
-            langover-x86.exe.pem
-            langover-x86.sha256
-            langover-x64.msix
-            langover-x64.msix.sig
-            langover-x64.msix.pem
-            langover-x64-msix.sha256
-            langover-x86.msix
-            langover-x86.msix.sig
-            langover-x86.msix.pem
-            langover-x86-msix.sha256
+            flipot-x64.exe
+            flipot-x64.exe.sig
+            flipot-x64.exe.pem
+            flipot-x64.sha256
+            flipot-x86.exe
+            flipot-x86.exe.sig
+            flipot-x86.exe.pem
+            flipot-x86.sha256
+            flipot-x64.msix
+            flipot-x64.msix.sig
+            flipot-x64.msix.pem
+            flipot-x64-msix.sha256
+            flipot-x86.msix
+            flipot-x86.msix.sig
+            flipot-x86.msix.pem
+            flipot-x86-msix.sha256
 
   # ════════════════════════════════════════════
   #  SignPath (triggered after release, needs approval)
@@ -308,13 +308,13 @@ jobs:
   #     - name: Download x64 artifact
   #       uses: actions/download-artifact@v4
   #       with:
-  #         name: langover-x64
+  #         name: flipot-x64
   #         path: x64
   #
   #     - name: Download x86 artifact
   #       uses: actions/download-artifact@v4
   #       with:
-  #         name: langover-x86
+  #         name: flipot-x86
   #         path: x86
   #
   #     - name: Submit x64 to SignPath
@@ -322,9 +322,9 @@ jobs:
   #       with:
   #         api-token: '${{ secrets.SIGNPATH_API_TOKEN }}'
   #         organization-id: '${{ secrets.SIGNPATH_ORGANIZATION_ID }}'
-  #         project-slug: 'langover'
+  #         project-slug: 'flipot'
   #         signing-policy-slug: 'release-signing'
-  #         artifact-configuration-slug: 'langover-x64'
+  #         artifact-configuration-slug: 'flipot-x64'
   #         github-artifact-id: '${{ needs.build.outputs.artifact-id }}'
   #         wait-for-completion: true
   #
@@ -333,8 +333,8 @@ jobs:
   #       with:
   #         api-token: '${{ secrets.SIGNPATH_API_TOKEN }}'
   #         organization-id: '${{ secrets.SIGNPATH_ORGANIZATION_ID }}'
-  #         project-slug: 'langover'
+  #         project-slug: 'flipot'
   #         signing-policy-slug: 'release-signing'
-  #         artifact-configuration-slug: 'langover-x86'
+  #         artifact-configuration-slug: 'flipot-x86'
   #         github-artifact-id: '${{ needs.build-x86.outputs.artifact-id }}'
   #         wait-for-completion: true
