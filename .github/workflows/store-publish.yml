@@ -68,7 +68,6 @@ jobs:
 
           # Download x64 MSIX
           $msixAsset = $release.assets | Where-Object { $_.name -eq "flipot-x64.msix" }
-          if (!$msixAsset) { $msixAsset = $release.assets | Where-Object { $_.name -eq "langover-x64.msix" } }
           if (!$msixAsset) { throw "No x64 MSIX found in release $tag" }
 
           Write-Host "Downloading: $($msixAsset.name) ($($msixAsset.size) bytes)"
@@ -76,7 +75,6 @@ jobs:
 
           # Also download x86 MSIX
           $msixAssetX86 = $release.assets | Where-Object { $_.name -eq "flipot-x86.msix" }
-          if (!$msixAssetX86) { $msixAssetX86 = $release.assets | Where-Object { $_.name -eq "langover-x86.msix" } }
           if ($msixAssetX86) {
             Write-Host "Downloading: $($msixAssetX86.name) ($($msixAssetX86.size) bytes)"
             gh api $msixAssetX86.url -H "Accept: application/octet-stream" > "store-upload/flipot-x86.msix"
@@ -153,7 +151,7 @@ jobs:
             Write-Host "::error::Azure AD authentication FAILED: $_"
             Write-Host ""
             Write-Host "This means AZURE_TENANT_ID, AZURE_CLIENT_ID, or AZURE_CLIENT_SECRET is wrong."
-            Write-Host "Verify them in Azure Portal > App registrations > LangOver-Store-Publisher"
+            Write-Host "Verify them in Azure Portal > App registrations > FlipOt-Store-Publisher"
             throw "Azure AD authentication failed — check credentials"
           }
 

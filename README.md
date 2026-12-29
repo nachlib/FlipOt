@@ -16,8 +16,6 @@ A tiny, portable Windows app (single `.exe`, no dependencies) that converts sele
 | **Standalone EXE** (no install) | [`flipot-x64.exe`](../../releases/latest) | [`flipot-x86.exe`](../../releases/latest) |
 | **MSIX** (Store / sideload) | [`flipot-x64.msix`](../../releases/latest) | [`flipot-x86.msix`](../../releases/latest) |
 
-Earlier releases use the `langover` filename prefix.
-
 > All release binaries are signed with [Sigstore](https://www.sigstore.dev/) and include [GitHub artifact attestations](https://docs.github.com/en/actions/security-for-github-actions/using-artifact-attestations).
 > SignPath.io code signing is pending approval.
 
@@ -124,7 +122,7 @@ cosign verify-blob \
   --signature flipot-x64.exe.sig \
   --certificate flipot-x64.exe.pem \
   --certificate-oidc-issuer https://token.actions.githubusercontent.com \
-  --certificate-identity-regexp "github.com/nachlib/LangOver" \
+  --certificate-identity-regexp "github.com/nachlib/FlipOt" \
   flipot-x64.exe
 ```
 

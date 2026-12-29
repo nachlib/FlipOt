@@ -31,7 +31,7 @@
 #define ID_TRAY_STARTUP 3003
 
 #define STARTUP_REG_KEY  L"SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Run"
-#define STARTUP_REG_NAME L"LangOver"
+#define STARTUP_REG_NAME L"FlipOt"
 
 /* ─── Hebrew↔English mapping (physical keyboard positions) ─── */
 static const wchar_t MAP_EN[] = L"`qwertyuiop[]asdfghjkl;'zxcvbnm,./";
@@ -489,7 +489,7 @@ static LRESULT CALLBACK WndProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lPara
                 L"\x05D0\x05DD \x05DC\x05D0 \x05E0\x05D1\x05D7\x05E8 \x05D8\x05E7\x05E1\x05D8, \x05DC\x05D7\x05D9\x05E6\x05D4 \x05E2\x05DC \x05D4\x05D2\x05DC\x05D2\x05DC\x05EA \x05E4\x05D5\x05E2\x05DC\x05EA \x05DB\x05E8\x05D2\x05D9\x05DC.\n\n" /* אם לא נבחר טקסט, לחיצה על הגלגלת פועלת כרגיל. */
                 L"\x05D3\x05D5\x05D2\x05DE\x05D4: asdf \x2192 \x05E9\x05D3\x05D2\x05DB\n"  /* דוגמה: */
                 L"\x05E9\x05D3\x05D2\x05DB \x2192 asdf\n\n"
-                L"https://github.com/nachlib/LangOver",
+                L"https://github.com/nachlib/FlipOt",
                 L"\x05D0\x05D5\x05D3\x05D5\x05EA Flip \x05D0\x05D5\x05EA",  /* אודות Flip אות */
                 MB_OK | MB_ICONINFORMATION | MB_RTLREADING | MB_RIGHT);
             return 0;
@@ -517,7 +517,7 @@ int WINAPI wWinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance,
     (void)nCmdShow;
 
     /* Single instance check */
-    HANDLE hMutex = CreateMutexW(NULL, TRUE, L"LangOver_SingleInstance_Mutex");
+    HANDLE hMutex = CreateMutexW(NULL, TRUE, L"FlipOt_SingleInstance_Mutex");
     if (GetLastError() == ERROR_ALREADY_EXISTS) {
         MessageBoxW(NULL,
                     L"Flip \x05D0\x05D5\x05EA \x05DB\x05D1\x05E8 \x05E4\x05D5\x05E2\x05DC.\n"  /* Flip אות כבר פועל. */

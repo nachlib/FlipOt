@@ -216,7 +216,7 @@ jobs:
               --signature "${file}.sig" \
               --certificate "${file}.pem" \
               --certificate-oidc-issuer https://token.actions.githubusercontent.com \
-              --certificate-identity-regexp "github.com/nachlib/LangOver" \
+              --certificate-identity-regexp "github.com/nachlib/FlipOt" \
               "$file"
           done
 
@@ -262,7 +262,7 @@ jobs:
               --signature flipot-x64.exe.sig \
               --certificate flipot-x64.exe.pem \
               --certificate-oidc-issuer https://token.actions.githubusercontent.com \
-              --certificate-identity-regexp "github.com/nachlib/LangOver" \
+              --certificate-identity-regexp "github.com/nachlib/FlipOt" \
               flipot-x64.exe
             ```
 
