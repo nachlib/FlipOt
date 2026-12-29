@@ -7,8 +7,6 @@ on:
         description: 'Store Product ID (optional — reads from STORE_APP_ID secret if empty)'
         required: false
         type: string
-  release:
-    types: [published]
 
 permissions:
   contents: read

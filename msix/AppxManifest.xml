@@ -6,9 +6,9 @@
          xmlns:desktop="http://schemas.microsoft.com/appx/manifest/desktop/windows10"
          IgnorableNamespaces="uap uap3 rescap desktop">
 
-  <Identity Name="13821NACH.LIB.FlipOt"
+  <Identity Name="13821NACH.LIB.LangOver"
             Publisher="CN=E0FE7F43-A463-4752-AD2C-1D5202A42ED5"
-            Version="1.2.2.0"
+            Version="1.2.3.0"
             ProcessorArchitecture="ARCH_PLACEHOLDER" />
 
   <Properties>
@@ -30,7 +30,7 @@
   </Resources>
 
   <Applications>
-    <Application Id="FlipOt"
+    <Application Id="LangOver"
                  Executable="flipot.exe"
                  EntryPoint="Windows.FullTrustApplication">
       <uap:VisualElements
@@ -55,7 +55,7 @@
         <desktop:Extension Category="windows.startupTask"
                            Executable="flipot.exe"
                            EntryPoint="Windows.FullTrustApplication">
-          <desktop:StartupTask TaskId="FlipOtStartup"
+          <desktop:StartupTask TaskId="LangOverStartup"
                                Enabled="false"
                                DisplayName="FlipOt - Hebrew/English converter" />
         </desktop:Extension>

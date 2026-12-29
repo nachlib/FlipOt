@@ -64,6 +64,8 @@ cmake --build build --config Release
 
 The output is `build/Release/flipot.exe` — a single, self-contained executable with no runtime dependencies.
 
+The MSIX package and startup identifiers retain their original names for compatibility with existing installations. Publishing a GitHub Release does not submit it to Microsoft Store; the Store publishing workflow must be started manually.
+
 ---
 
 ## Project Structure
