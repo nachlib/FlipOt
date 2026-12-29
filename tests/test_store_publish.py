@@ -1,11 +1,15 @@
+import base64
 import contextlib
 import copy
 import io
+import json
+import os
 import tempfile
 import unittest
 import zipfile
 from pathlib import Path
 from unittest.mock import patch
+from urllib.error import HTTPError
 
 from scripts import store_publish as store
 
@@ -139,7 +143,7 @@ class SubmissionTests(unittest.TestCase):
                 return {"status": "CommitStarted"}
             self.fail(label)
 
-        def fake_request(url, method="GET", data=None, headers=None, label="Request"):
+        def fake_request(url, method="GET", data=None, headers=None, label="Request", diagnostics=False, redactions=()):
             calls.append(label)
             if label == "Entra authentication":
                 return b'{"access_token":"not-a-real-token"}'
@@ -190,6 +194,93 @@ class SubmissionTests(unittest.TestCase):
                 with self.assertRaisesRegex(store.SubmissionError, "Upload failed"):
                     store.submit(paths, "v1.2.3", env)
                 self.assertEqual(api.call_count, 5)
+
+
+class AuthenticationDiagnosticTests(unittest.TestCase):
+    def test_diagnostic_environment_does_not_require_submission_seller_id(self):
+        values = {
+            "STORE_APP_ID": "9NBLGHHP9JLQ",
+            "AZURE_TENANT_ID": "00000000-0000-0000-0000-000000000001",
+            "AZURE_CLIENT_ID": "00000000-0000-0000-0000-000000000002",
+            "AZURE_CLIENT_SECRET": "not-a-real-secret",
+        }
+        with patch.dict(os.environ, values, clear=True):
+            self.assertEqual(store.required_environment(require_seller_id=False), values)
+
+    def test_token_claims_are_compared_and_only_selected_claims_are_logged(self):
+        env = {
+            "AZURE_TENANT_ID": "00000000-0000-0000-0000-000000000001",
+            "AZURE_CLIENT_ID": "00000000-0000-0000-0000-000000000002",
+        }
+        claims = {
+            "aud": store.TOKEN_RESOURCE,
+            "tid": env["AZURE_TENANT_ID"],
+            "appid": env["AZURE_CLIENT_ID"],
+            "secretClaim": "must-not-be-logged",
+        }
+        payload = base64.urlsafe_b64encode(json.dumps(claims).encode()).decode().rstrip("=")
+        token = f"header.{payload}.signature"
+        output = io.StringIO()
+        with contextlib.redirect_stdout(output):
+            self.assertTrue(store.token_claim_diagnostics(token, env))
+        self.assertIn("match: PASS", output.getvalue())
+        self.assertNotIn("must-not-be-logged", output.getvalue())
+        self.assertNotIn(token, output.getvalue())
+
+        claims["tid"] = "wrong-tenant"
+        payload = base64.urlsafe_b64encode(json.dumps(claims).encode()).decode().rstrip("=")
+        with contextlib.redirect_stdout(io.StringIO()):
+            self.assertFalse(store.token_claim_diagnostics(f"header.{payload}.signature", env))
+
+    def test_diagnostic_calls_store_api_only_with_get(self):
+        env = {
+            "STORE_APP_ID": "9NBLGHHP9JLQ",
+            "AZURE_TENANT_ID": "00000000-0000-0000-0000-000000000001",
+            "AZURE_CLIENT_ID": "00000000-0000-0000-0000-000000000002",
+            "AZURE_CLIENT_SECRET": "not-a-real-secret",
+            "PARTNER_CENTER_SELLER_ID": "123",
+        }
+        calls = []
+
+        def fake_request(url, method="GET", data=None, headers=None, label="Request", diagnostics=False, redactions=()):
+            calls.append((url, method))
+            if url.startswith("https://login.microsoftonline.com/"):
+                return b'{"access_token":"opaque-token"}'
+            return json.dumps({"packageIdentityName": store.IDENTITY}).encode()
+
+        token_payload = base64.urlsafe_b64encode(json.dumps({
+            "aud": store.TOKEN_RESOURCE,
+            "tid": env["AZURE_TENANT_ID"],
+            "appid": env["AZURE_CLIENT_ID"],
+        }).encode()).decode().rstrip("=")
+        token = f"header.{token_payload}.signature"
+        with patch.object(store, "request", side_effect=fake_request), \
+             patch.object(store, "acquire_access_token", return_value=token) as acquire, \
+             contextlib.redirect_stdout(io.StringIO()):
+            self.assertTrue(store.diagnose_authentication(env))
+        acquire.assert_called_once_with(env, diagnostics=True)
+        self.assertEqual(calls, [(f"{store.API_ROOT}/{env['STORE_APP_ID']}", "GET")])
+
+    def test_http_diagnostic_redacts_error_and_logs_correlation(self):
+        body = json.dumps({
+            "code": "Unauthorized",
+            "message": "Rejected secret-should-hide Bearer eyJabc.eyJdef.eyJghi",
+        }).encode()
+        error = HTTPError(
+            "https://example.invalid", 401, "Unauthorized",
+            {"MS-CorrelationId": "corr-123"}, io.BytesIO(body),
+        )
+        output = io.StringIO()
+        with patch.object(store.urllib.request, "urlopen", side_effect=error), \
+             contextlib.redirect_stdout(output):
+            with self.assertRaisesRegex(store.SubmissionError, "HTTP 401"):
+                store.request("https://example.invalid", diagnostics=True, redactions=("secret-should-hide",))
+        logged = output.getvalue()
+        self.assertIn("HTTP status: 401", logged)
+        self.assertIn("MS-CorrelationId: corr-123", logged)
+        self.assertIn("Unauthorized", logged)
+        self.assertNotIn("secret-should-hide", logged)
+        self.assertNotIn("eyJabc", logged)
 
 
 if __name__ == "__main__":

@@ -1,0 +1,37 @@
+name: Diagnose Microsoft Store API authentication
+
+on:
+  workflow_dispatch:
+    inputs:
+      app_id:
+        description: 'Microsoft Store Product ID'
+        required: true
+        default: '9NBLGHHP9JLQ'
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  diagnose:
+    name: Read-only Store API authentication diagnostic
+    runs-on: windows-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Inspect token claims and Store API access
+        shell: pwsh
+        env:
+          STORE_APP_ID: ${{ inputs.app_id }}
+          AZURE_TENANT_ID: ${{ secrets.AZURE_TENANT_ID }}
+          AZURE_CLIENT_ID: ${{ secrets.AZURE_CLIENT_ID }}
+          AZURE_CLIENT_SECRET: ${{ secrets.AZURE_CLIENT_SECRET }}
+        run: |
+          python scripts/store_publish.py diagnose
+          if ($LASTEXITCODE -ne 0) { throw 'Read-only Store API diagnostics failed; review sanitized output above.' }

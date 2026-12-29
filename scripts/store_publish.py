@@ -2,6 +2,7 @@
 """Validate release MSIX files and submit them through the Store submission API."""
 
 import argparse
+import base64
 import io
 import json
 import os
@@ -19,6 +20,8 @@ IDENTITY = "13821NACH.LIB.LangOver"
 PUBLISHER = "CN=E0FE7F43-A463-4752-AD2C-1D5202A42ED5"
 NAMESPACE = {"appx": "http://schemas.microsoft.com/appx/manifest/foundation/windows10"}
 API_ROOT = "https://manage.devcenter.microsoft.com/v1.0/my/applications"
+TOKEN_RESOURCE = "https://manage.devcenter.microsoft.com"
+TOKEN_ENDPOINT = "https://login.microsoftonline.com/{tenant}/oauth2/token"
 PACKAGES = {"x64": "flipot-x64.msix", "x86": "flipot-x86.msix"}
 
 
@@ -66,8 +69,10 @@ def validate_packages(package_dir, tag):
     return paths
 
 
-def required_environment():
-    names = ("STORE_APP_ID", "AZURE_TENANT_ID", "AZURE_CLIENT_ID", "AZURE_CLIENT_SECRET", "PARTNER_CENTER_SELLER_ID")
+def required_environment(require_seller_id=True):
+    names = ["STORE_APP_ID", "AZURE_TENANT_ID", "AZURE_CLIENT_ID", "AZURE_CLIENT_SECRET"]
+    if require_seller_id:
+        names.append("PARTNER_CENTER_SELLER_ID")
     values = {}
     for name in names:
         value = os.environ.get(name, "").strip()
@@ -81,27 +86,71 @@ def required_environment():
             uuid.UUID(values[name])
         except ValueError as exc:
             raise SubmissionError(f"{name} must be a GUID.") from exc
-    if not re.fullmatch(r"\d+", values["PARTNER_CENTER_SELLER_ID"]):
+    if require_seller_id and not re.fullmatch(r"\d+", values["PARTNER_CENTER_SELLER_ID"]):
         raise SubmissionError("PARTNER_CENTER_SELLER_ID must contain only digits.")
     return values
 
 
-def request(url, method="GET", data=None, headers=None, label="Request"):
+def sanitized_text(value, redactions=()):
+    text = re.sub(r"[\x00-\x1f\x7f]", " ", str(value))
+    for sensitive in redactions:
+        if sensitive:
+            text = text.replace(sensitive, "[REDACTED]")
+            text = text.replace(urllib.parse.quote(sensitive, safe=""), "[REDACTED]")
+            text = text.replace(urllib.parse.quote_plus(sensitive), "[REDACTED]")
+    text = re.sub(r"(?i)bearer\s+\S+", "Bearer [REDACTED]", text)
+    text = re.sub(r"\beyJ[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\b", "[REDACTED]", text)
+    return text[:300]
+
+
+def api_error_details(body, redactions=()):
+    try:
+        payload = json.loads(body)
+    except (ValueError, UnicodeDecodeError):
+        return "unknown", "No parseable API error details."
+    if not isinstance(payload, dict):
+        return "unknown", "No parseable API error details."
+    error = payload.get("error")
+    if isinstance(error, dict):
+        payload = error
+    code = payload.get("code") or payload.get("errorCode") or "unknown"
+    message = payload.get("message") or payload.get("error_description") or payload.get("errorMessage")
+    if not isinstance(message, str):
+        message = "No API error message provided."
+    return sanitized_text(code, redactions), sanitized_text(message, redactions)
+
+
+def log_http_response(status, headers, body=b"", redactions=()):
+    headers = headers or {}
+    correlation_id = headers.get("MS-CorrelationId") or headers.get("ms-correlationid")
+    if not isinstance(correlation_id, str) or not re.fullmatch(r"[A-Za-z0-9-]{1,128}", correlation_id):
+        correlation_id = "unavailable"
+    print(f"HTTP status: {status}; MS-CorrelationId: {correlation_id}")
+    if status >= 400:
+        code, message = api_error_details(body, redactions)
+        print(f"API error code: {code}; message: {message}")
+
+
+def request(url, method="GET", data=None, headers=None, label="Request", diagnostics=False, redactions=()):
     req = urllib.request.Request(url, data=data, headers=headers or {}, method=method)
     try:
         with urllib.request.urlopen(req, timeout=120) as response:
+            if diagnostics:
+                log_http_response(response.status, response.headers)
             return response.read()
     except urllib.error.HTTPError as exc:
+        if diagnostics:
+            log_http_response(exc.code, exc.headers, exc.read(), redactions)
         raise SubmissionError(f"{label} failed with HTTP {exc.code}.") from exc
     except (urllib.error.URLError, OSError) as exc:
         raise SubmissionError(f"{label} failed due to a network error.") from exc
 
 
-def json_request(url, method="GET", data=None, headers=None, label="Request"):
+def json_request(url, method="GET", data=None, headers=None, label="Request", diagnostics=False, redactions=()):
     if data is not None:
         data = json.dumps(data).encode("utf-8")
         headers = {**(headers or {}), "Content-Type": "application/json"}
-    raw = request(url, method, data, headers, label)
+    raw = request(url, method, data, headers, label, diagnostics, redactions)
     try:
         result = json.loads(raw)
     except (ValueError, UnicodeDecodeError) as exc:
@@ -152,16 +201,55 @@ def prepare_submission(submission, version):
     return submission
 
 
-def submit(paths, tag, env):
+def token_claim_diagnostics(token, env):
+    claims = {}
+    audience = tenant = application_id = "unavailable"
+    try:
+        parts = token.split(".")
+        if len(parts) != 3:
+            raise ValueError("not a JWT")
+        payload = parts[1] + "=" * (-len(parts[1]) % 4)
+        decoded = json.loads(base64.urlsafe_b64decode(payload))
+        if not isinstance(decoded, dict):
+            raise ValueError("JWT payload is not an object")
+        claims = decoded
+    except (ValueError, TypeError, json.JSONDecodeError):
+        print("Token claims: unavailable (access token was not a readable JWT).")
+        return False
+
+    aud = claims.get("aud")
+    if isinstance(aud, list):
+        audience = ", ".join(str(item) for item in aud[:5])
+    elif isinstance(aud, str):
+        audience = aud
+    tid = claims.get("tid")
+    tenant = tid if isinstance(tid, str) else "unavailable"
+    app_claim = claims.get("appid") or claims.get("azp")
+    application_id = app_claim if isinstance(app_claim, str) else "unavailable"
+
+    expected_audience = TOKEN_RESOURCE.rstrip("/").lower()
+    actual_audiences = [aud.lower().rstrip("/") for aud in aud] if isinstance(aud, list) and all(isinstance(item, str) for item in aud) else ([aud.lower().rstrip("/")] if isinstance(aud, str) else [])
+    audience_ok = expected_audience in actual_audiences
+    tenant_ok = tenant.lower() == env["AZURE_TENANT_ID"].lower()
+    application_ok = application_id.lower() == env["AZURE_CLIENT_ID"].lower()
+    print("Token claims decoded without signature validation; only selected claims are reported.")
+    print(f"Token aud: {sanitized_text(audience)}; expected resource: {TOKEN_RESOURCE}; match: {'PASS' if audience_ok else 'FAIL'}")
+    print(f"Token tid: {sanitized_text(tenant)}; configured tenant match: {'PASS' if tenant_ok else 'FAIL'}")
+    print(f"Token appid/azp: {sanitized_text(application_id)}; configured client match: {'PASS' if application_ok else 'FAIL'}")
+    return audience_ok and tenant_ok and application_ok
+
+
+def acquire_access_token(env, diagnostics=False):
     form = urllib.parse.urlencode({
         "grant_type": "client_credentials",
         "client_id": env["AZURE_CLIENT_ID"],
         "client_secret": env["AZURE_CLIENT_SECRET"],
-        "resource": "https://manage.devcenter.microsoft.com",
+        "resource": TOKEN_RESOURCE,
     }).encode("utf-8")
     auth = request(
-        f"https://login.microsoftonline.com/{env['AZURE_TENANT_ID']}/oauth2/token",
-        "POST", form, {"Content-Type": "application/x-www-form-urlencoded"}, "Entra authentication",
+        TOKEN_ENDPOINT.format(tenant=env["AZURE_TENANT_ID"]),
+        "POST", form, {"Content-Type": "application/x-www-form-urlencoded"},
+        "Entra authentication", diagnostics, (env["AZURE_CLIENT_SECRET"],),
     )
     try:
         token = json.loads(auth)["access_token"]
@@ -169,6 +257,31 @@ def submit(paths, tag, env):
         raise SubmissionError("Entra authentication did not return an access token.") from exc
     if not isinstance(token, str) or not token:
         raise SubmissionError("Entra authentication did not return an access token.")
+    return token
+
+
+def diagnose_authentication(env):
+    token = acquire_access_token(env, diagnostics=True)
+    claims_match = token_claim_diagnostics(token, env)
+    headers = {"Authorization": f"Bearer {token}"}
+    try:
+        app = json_request(
+            f"{API_ROOT}/{env['STORE_APP_ID']}",
+            headers=headers,
+            label="Get Store product",
+            diagnostics=True,
+            redactions=(token, env["AZURE_CLIENT_SECRET"]),
+        )
+    finally:
+        del headers
+        del token
+    identity_match = app.get("packageIdentityName") == IDENTITY
+    print(f"Store package identity match: {'PASS' if identity_match else 'FAIL'}")
+    return claims_match and identity_match
+
+
+def submit(paths, tag, env):
+    token = acquire_access_token(env)
     headers = {"Authorization": f"Bearer {token}"}
     app_url = f"{API_ROOT}/{env['STORE_APP_ID']}"
     app = json_request(app_url, headers=headers, label="Get Store product")
@@ -213,11 +326,16 @@ def submit(paths, tag, env):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("action", choices=("validate", "submit"))
-    parser.add_argument("--release-tag", required=True)
-    parser.add_argument("--package-dir", required=True)
+    parser.add_argument("action", choices=("validate", "submit", "diagnose"))
+    parser.add_argument("--release-tag")
+    parser.add_argument("--package-dir")
     args = parser.parse_args()
     try:
+        if args.action == "diagnose":
+            env = required_environment(require_seller_id=False)
+            return 0 if diagnose_authentication(env) else 1
+        if not args.release_tag or not args.package_dir:
+            raise SubmissionError("--release-tag and --package-dir are required for this action.")
         paths = validate_packages(args.package_dir, args.release_tag)
         if args.action == "submit":
             submit(paths, args.release_tag, required_environment())

@@ -64,7 +64,7 @@ cmake --build build --config Release
 
 The output is `build/Release/flipot.exe` — a single, self-contained executable with no runtime dependencies.
 
-The MSIX package and startup identifiers retain their original names for compatibility with existing installations. Publishing a GitHub Release does not submit it to Microsoft Store. To submit an update, manually run the **Publish to Microsoft Store** workflow with a release tag in `vMAJOR.MINOR.PATCH` format and the Store Product ID. It requires the `AZURE_TENANT_ID`, `AZURE_CLIENT_ID`, `AZURE_CLIENT_SECRET`, and `PARTNER_CENTER_SELLER_ID` Actions secrets and a Partner Center application with submission access. The workflow submits both MSIX packages together and refuses to modify an existing draft. Check Partner Center for certification status afterward.
+The MSIX package and startup identifiers retain their original names for compatibility with existing installations. Publishing a GitHub Release does not submit it to Microsoft Store. To diagnose Store API access without changing a submission, manually run the **Diagnose Microsoft Store API authentication** workflow. It requires `AZURE_TENANT_ID`, `AZURE_CLIENT_ID`, and `AZURE_CLIENT_SECRET`, and reports only selected token claims and sanitized API errors. To submit an update, manually run the **Publish to Microsoft Store** workflow with a release tag in `vMAJOR.MINOR.PATCH` format and the Store Product ID. It additionally requires the `PARTNER_CENTER_SELLER_ID` Actions secret and a Partner Center application with submission access. The workflow submits both MSIX packages together and refuses to modify an existing draft. Check Partner Center for certification status afterward.
 
 ---
 
