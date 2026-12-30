@@ -3,7 +3,7 @@
   <assemblyIdentity
       type="win32"
       name="FlipOt"
-      version="1.2.1.0"
+      version="1.2.4.0"
       processorArchitecture="*"/>
 
   <description>Hebrew-English keyboard layout text converter</description>
