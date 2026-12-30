@@ -34,8 +34,8 @@ def previous_submission():
     return {
         "pricing": {"priceId": "Free"},
         "applicationPackages": [
-            {"fileName": "langover-x64.msix", "architecture": "x64", "version": "1.2.1.0", "fileStatus": "Uploaded"},
-            {"fileName": "langover-x86.msix", "architecture": "x86", "version": "1.2.1.0", "fileStatus": "Uploaded"},
+            {"fileName": "flipot-x64.msix", "architecture": "x64", "version": "1.2.1.0", "fileStatus": "Uploaded"},
+            {"fileName": "flipot-x86.msix", "architecture": "x86", "version": "1.2.1.0", "fileStatus": "Uploaded"},
             {"fileName": "other.appx", "version": "1.0.0.0", "fileStatus": "Uploaded"},
         ],
     }
