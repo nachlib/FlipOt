@@ -2,7 +2,7 @@
 #SingleInstance Force
 
 ; ═══════════════════════════════════════════════════════
-;  Flip אות - המרת הקלדה שגויה בין עברית לאנגלית
+;  FlipOt - המרת הקלדה שגויה בין עברית לאנגלית
 ;
 ;  קיצור מקשים: ScrollLock
 ;  שימוש: סמן טקסט → לחץ ScrollLock → הטקסט יומר
@@ -10,7 +10,7 @@
 ;  דוגמה: "asdf" → "שדגכ"   |   "שדגכ" → "asdf"
 ; ═══════════════════════════════════════════════════════
 
-A_IconTip := "Flip אות - ScrollLock להמרת שפה"
+A_IconTip := "FlipOt - ScrollLock להמרת שפה"
 
 ; ── תפריט מגש המערכת ──
 tray := A_TrayMenu
@@ -20,11 +20,11 @@ tray.Add()
 tray.Add("יציאה", (*) => ExitApp())
 
 ShowAbout(*) {
-    msg := "Flip אות - המרת הקלדה שגויה`n`n"
+    msg := "FlipOt - המרת הקלדה שגויה`n`n"
         . "סמן טקסט ולחץ ScrollLock`n"
         . "עברית ↔ אנגלית`n`n"
         . "דוגמה: asdf → שדגכ"
-    MsgBox(msg, "Flip אות", "Iconi")
+    MsgBox(msg, "FlipOt", "Iconi")
 }
 
 ; ═══ מיפוי תווים ═══
@@ -98,5 +98,5 @@ ScrollLock:: {
 }
 
 ; הודעה בהפעלה
-ToolTip("✓ Flip אות פועל - ScrollLock להמרה")
+ToolTip("✓ FlipOt פועל - ScrollLock להמרה")
 SetTimer(() => ToolTip(), -3000)

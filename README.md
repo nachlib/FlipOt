@@ -1,4 +1,4 @@
-# FlipOt / Flip אות
+# FlipOt
 
 **Convert text typed in the wrong keyboard layout — Hebrew ↔ English.**
 
@@ -13,8 +13,8 @@ A tiny, portable Windows app (single `.exe`, no dependencies) that converts sele
 | Format | x64 | x86 |
 |--------|-----|-----|
 | **Microsoft Store** | [![Get it from Microsoft](https://img.shields.io/badge/Microsoft%20Store-Install-blue?logo=microsoft)](https://apps.microsoft.com/detail/9NBLGHHP9JLQ) | |
-| **Standalone EXE** (no install) | [`flipot-x64.exe`](../../releases/latest) | [`flipot-x86.exe`](../../releases/latest) |
-| **MSIX** (Store / sideload) | [`flipot-x64.msix`](../../releases/latest) | [`flipot-x86.msix`](../../releases/latest) |
+| **Standalone EXE** (no install) | [`flipot-x64.exe`](https://github.com/nachlib/FlipOt/releases/latest/download/flipot-x64.exe) | [`flipot-x86.exe`](https://github.com/nachlib/FlipOt/releases/latest/download/flipot-x86.exe) |
+| **MSIX** (Store / sideload) | [`flipot-x64.msix`](https://github.com/nachlib/FlipOt/releases/latest/download/flipot-x64.msix) | [`flipot-x86.msix`](https://github.com/nachlib/FlipOt/releases/latest/download/flipot-x86.msix) |
 
 > All release binaries are signed with [Sigstore](https://www.sigstore.dev/) and include [GitHub artifact attestations](https://docs.github.com/en/actions/security-for-github-actions/using-artifact-attestations).
 > SignPath.io code signing is pending approval.

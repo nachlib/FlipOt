@@ -439,7 +439,7 @@ static void CreateTrayIcon(HWND hwnd)
     g_nid.uCallbackMessage = WM_TRAYICON;
     g_nid.hIcon = g_hIcon;
     wcscpy_s(g_nid.szTip, _countof(g_nid.szTip),
-             L"Flip \x05D0\x05D5\x05EA - \x05DC\x05D7\x05E5 \x05D2\x05DC\x05D2\x05DC\x05EA \x05DC\x05D4\x05DE\x05E8\x05D4");
+             L"FlipOt - \x05DC\x05D7\x05E5 \x05D2\x05DC\x05D2\x05DC\x05EA \x05DC\x05D4\x05DE\x05E8\x05D4");
     Shell_NotifyIconW(NIM_ADD, &g_nid);
 }
 
@@ -462,7 +462,7 @@ static LRESULT CALLBACK WndProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lPara
             GetCursorPos(&pt);
             HMENU hMenu = CreatePopupMenu();
             AppendMenuW(hMenu, MF_STRING, ID_TRAY_ABOUT,
-                        L"\x05D0\x05D5\x05D3\x05D5\x05EA Flip \x05D0\x05D5\x05EA");   /* אודות */
+                        L"\x05D0\x05D5\x05D3\x05D5\x05EA FlipOt");   /* אודות */
             AppendMenuW(hMenu, MF_SEPARATOR, 0, NULL);
             AppendMenuW(hMenu, MF_STRING | (IsStartupEnabled() ? MF_CHECKED : 0),
                         ID_TRAY_STARTUP,
@@ -484,13 +484,13 @@ static LRESULT CALLBACK WndProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lPara
             return 0;
         case ID_TRAY_ABOUT:
             MessageBoxW(hwnd,
-                L"Flip \x05D0\x05D5\x05EA - \x05DE\x05DE\x05D9\x05E8 \x05E2\x05D1\x05E8\x05D9\x05EA \x2194 \x05D0\x05E0\x05D2\x05DC\x05D9\x05EA\n\n"  /* ממיר עברית ↔ אנגלית */
+                L"FlipOt - \x05DE\x05DE\x05D9\x05E8 \x05E2\x05D1\x05E8\x05D9\x05EA \x2194 \x05D0\x05E0\x05D2\x05DC\x05D9\x05EA\n\n"  /* ממיר עברית ↔ אנגלית */
                 L"\x05D1\x05D7\x05E8 \x05D8\x05E7\x05E1\x05D8 \x05D5\x05DC\x05D7\x05E5 \x05E2\x05DC \x05D2\x05DC\x05D2\x05DC\x05EA \x05D4\x05E2\x05DB\x05D1\x05E8 \x05DC\x05D4\x05DE\x05E8\x05D4.\n\n"  /* בחר טקסט ולחץ על גלגלת העכבר להמרה. */
                 L"\x05D0\x05DD \x05DC\x05D0 \x05E0\x05D1\x05D7\x05E8 \x05D8\x05E7\x05E1\x05D8, \x05DC\x05D7\x05D9\x05E6\x05D4 \x05E2\x05DC \x05D4\x05D2\x05DC\x05D2\x05DC\x05EA \x05E4\x05D5\x05E2\x05DC\x05EA \x05DB\x05E8\x05D2\x05D9\x05DC.\n\n" /* אם לא נבחר טקסט, לחיצה על הגלגלת פועלת כרגיל. */
                 L"\x05D3\x05D5\x05D2\x05DE\x05D4: asdf \x2192 \x05E9\x05D3\x05D2\x05DB\n"  /* דוגמה: */
                 L"\x05E9\x05D3\x05D2\x05DB \x2192 asdf\n\n"
                 L"https://github.com/nachlib/FlipOt",
-                L"\x05D0\x05D5\x05D3\x05D5\x05EA Flip \x05D0\x05D5\x05EA",  /* אודות Flip אות */
+                L"\x05D0\x05D5\x05D3\x05D5\x05EA FlipOt",  /* אודות FlipOt */
                 MB_OK | MB_ICONINFORMATION | MB_RTLREADING | MB_RIGHT);
             return 0;
         case ID_TRAY_STARTUP:
@@ -520,7 +520,7 @@ int WINAPI wWinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance,
     HANDLE hMutex = CreateMutexW(NULL, TRUE, L"FlipOt_SingleInstance_Mutex");
     if (GetLastError() == ERROR_ALREADY_EXISTS) {
         MessageBoxW(NULL,
-                    L"Flip \x05D0\x05D5\x05EA \x05DB\x05D1\x05E8 \x05E4\x05D5\x05E2\x05DC.\n"  /* Flip אות כבר פועל. */
+                    L"FlipOt \x05DB\x05D1\x05E8 \x05E4\x05D5\x05E2\x05DC.\n"  /* FlipOt כבר פועל. */
                     L"\x05D1\x05D3\x05D5\x05E7 \x05D1\x05D0\x05D6\x05D5\x05E8 \x05D4\x05D4\x05EA\x05E8\x05D0\x05D5\x05EA.",  /* בדוק באזור ההתראות. */
                     APP_NAME, MB_OK | MB_ICONINFORMATION | MB_RTLREADING | MB_RIGHT);
         return 0;
